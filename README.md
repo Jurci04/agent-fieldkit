@@ -11,6 +11,12 @@ Portable skills, agents, and working rules for efficient I use daily. The skills
 | Clean up comments in a diff | [`minimal-comments`](skills/minimal-comments/SKILL.md) |
 | Push a branch and open a merge request (again, swap for gh if you use that) | [`open-mr`](skills/open-mr/SKILL.md) |
 
+## Why I use it
+
+I want to understand the change before I judge the code. A short overview and a small diagram give me something I can check quickly. From there, I want the smallest change that solves the problem and a focused check that proves it works.
+
+I pick one skill for the task and add another when it answers a different question. For example, on a worker MR, `mr-review` explains what changes for callers, `blast-radius` checks whether a retried job can write twice, and `why` traces the original decision if an old workaround turns out to matter.
+
 ## Install what you want
 
 From a clone at a stable path, you can symlink individual skill directories, or copy the skills you want to use in the applicable directories for your harness, for example for OpenCode and Codex read `~/.agents/skills`, Claude Code reads `~/.claude/skills`...
@@ -21,7 +27,11 @@ mkdir -p "$dest"
 ln -s "$PWD/skills/why" "$dest/why"
 ```
 
-Run that from the repo root and repeat for the skills you want. If an identically named skill is already installed, choose one copy. The GitLab skills use an authenticated `glab` CLI.
+## Some notes
+
+Run that from the repo root and repeat for the skills you want. If an identically named skill is already installed, choose one copy. The GitLab skills use an authenticated `glab` CLI, and for GitHub you might want to checkout the `gh` CLI/
+
+A symlink follows edits in the checkout. Copy a skill when you want to maintain a local variant. For an OpenCode-only install, `~/.config/opencode/skills/` works too.
 
 The [agents](agents/) use OpenCode V2 configuration. Link the `.md` files you want into your harness. They inherit your model selection and set the models u wish to use.
 

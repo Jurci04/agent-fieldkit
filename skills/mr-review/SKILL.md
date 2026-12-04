@@ -13,16 +13,9 @@ Use the MR URL or the GitLab host, project path, and MR IID. On self-managed Git
 
 ## Token budget
 
-You have a strict token budget. Every tool call costs tokens. Prioritize:
+Start with the MR description and the changed-file list. Read relevant hunks and trace the affected callers, tests, and deployment paths. Reuse evidence already gathered. Check conflicts, upstream sources, and discussion when they can change the review.
 
-- Reading the diff and MR description (essential)
-- Checking relevant callers, specs, metadata, patches, CI/deployments, and docs (high value)
-- Bot comments (medium value — only if they exist)
-- Conflict checking, external upstream verification (only when warranted)
-
-Write the raw diff to a temporary file and read only the hunks you need.
-
-Do NOT pretty-print JSON with `python3 -m json.tool`. Use `jq` with targeted selectors to extract only the fields you need.
+Use `jq` to extract only the JSON fields you need. Keep large raw output in a file and read the relevant ranges.
 
 When searching for evidence, include the exact commit SHA, CVE ID, or package version. Filter by site when you know the source.
 
@@ -40,12 +33,6 @@ glab mr diff <iid> --repo <project> --raw > "$diff_file"
 ```bash
 # MR description and labels
 glab mr view <iid> --repo <project>
-```
-
-```bash
-# Bot/human comments — extract only non-system notes with body text
-glab api "projects/$(echo '<project>' | sed 's|/|%2F|g')/merge_requests/<iid>/notes?per_page=100&sort=asc" \
-  | jq -r '[.[] | select(.system != true and (.body | length) > 10)] | .[] | "--- \(.author.username) ---\n\(.body)\n"'
 ```
 
 **Important**: `glab mr diff --raw` gives the actual unified diff — do NOT use the `/diffs` API endpoint (bloated JSON). Write it to a file so the diff never enters context until you deliberately read a file's hunks.
@@ -122,9 +109,16 @@ Only verify when the MR makes specific claims that could be wrong:
 
 Keep external fetches focused. Before reporting a finding, try to disprove it against adjacent code, docs, tests, and existing controls. Distinguish confirmed defects from conditional risks and deliberate policy tradeoffs; never assert production exposure based on a template alone.
 
-### 5. Check bot comments (from step 1 output)
+### 5. Check relevant discussion and bot findings
 
-Only if the notes output from step 1 contained bot comments:
+When discussion or bot feedback matters to the review, start with the IDs, authors, and short previews of recent notes:
+
+```bash
+glab api 'projects/<encoded-project>/merge_requests/<iid>/notes?sort=desc&per_page=20' \
+  | jq -r '.[] | select(.system != true and ((.body // "") | length) > 0) | [.id, .author.username, (.body | gsub("[\r\n]+"; " ") | .[0:160])] | @tsv'
+```
+
+Use `notes/<id>` for a material note's full text. Check earlier pages when the MR refers to older decisions or the user asks to review the discussion. Once you have the relevant bot findings:
 
 - Note valid findings briefly
 - Flag false positives with reason
@@ -145,22 +139,10 @@ glab api "projects/$(echo '<project>' | sed 's|/|%2F|g')/merge_requests?state=op
 
 ### 7. Explain the change before judging it
 
-Understand the component the MR is touching and briefly explain that in your
-review as well (short text, diagram...).
-
-Lead with an evidence-backed, plain-language overview so a reader can understand
-the behavior without knowing the implementation language. Cover what problem
-the MR addresses, what changes before → after, which components produce,
-process, store, and consume the data, and the important identities/invariants
-(for example, what defines an entity, a grouping, or a successful operation).
-Call out related MRs, rollout dependencies, and out-of-scope work when relevant.
-
-For non-trivial flows, include a small Mermaid or text diagram showing the
-inspected behavior. Choose the diagram for the risk: pipeline/data flow for
-producers, queues, consumers, and storage; sequence diagrams for ordering,
-retries, acknowledgments, or concurrency; state diagrams for lifecycle changes.
-Show before/after only when it clarifies the change. Do not require a diagram
-for straightforward changes, and never draw a flow based only on the MR claim.
+Trace what the affected component does today and after the change. Follow which
+components produce, process, store, and consume the data. Identify the invariant
+that makes the behavior correct, such as what defines a unique record or a
+successful operation. Call out related MRs and rollout dependencies when relevant.
 
 Support key behavior with concise evidence: source locations at the reviewed
 HEAD, tests/CI actually observed, or docs/API references actually checked. Keep
@@ -180,16 +162,24 @@ the overview and evidence rather than omitting the behavioral explanation.
 
 ## Output format
 
-Keep the output compact and put the overview/evidence before findings. Omit
-sections that are empty. Use the short form for simple MRs; include the diagram
-and evidence table only when they help explain non-trivial behavior.
+Always open with **Overview**, even for a small MR or a review with no findings.
+Use two or three plain-language sentences: what problem the MR addresses, what
+changes for a user or caller, and why it matters. A reader should understand it
+without reading the diff.
+
+Put a **Behavior diagram** immediately after the overview when the change spans
+components, changes data flow or state, or depends on ordering or retries. Show
+the inspected path in a short text flow or Mermaid diagram. Use before and after
+only when that makes the difference clearer. Skip the diagram for a routine
+local change. If the key change is visual, a labeled screenshot from the actual
+UI can show it more directly.
 
 ```markdown
 ## Overview
-<Problem, before → after, scope, relevant components, and important invariant.>
+<Two or three sentences: problem, before → after, and why it matters.>
 
-## Relevant behavior
-<Small Mermaid/text diagram for a non-trivial flow; otherwise omit.>
+## Behavior diagram
+<Small diagram for a qualifying flow or labeled screenshot for a visual change.>
 
 ## Evidence
 <Concise behavior → source/verification map; distinguish observed from inferred or unverified.>
@@ -204,9 +194,8 @@ and evidence table only when they help explain non-trivial behavior.
 <What was run/checked and what remains unknown; include bot findings only when useful.>
 ```
 
-Omit `Relevant behavior`, `Evidence`, or `Findings` when empty. When there are
-no findings, state “No actionable findings” after the evidence and before the
-verdict.
+Omit sections with no content, except the overview. When there are no findings,
+state “No actionable findings” before the verdict.
 
 ## Rules
 

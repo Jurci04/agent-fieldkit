@@ -7,26 +7,24 @@ description: Scope a non-trivial coding task, map the relevant behavior, and agr
 
 After getting the description, plan out the task execution:
 
-1. Locate the relevant files and logic. Use an exploration agent if one is available and delegation is authorized; otherwise search directly.
-2. Before proposing implementation, build a compact behavior map from the
-   relevant code and docs:
-   - State the current behavior, requested outcome, and the boundary of the task.
-   - Trace the relevant actors/components, inputs, outputs, state or storage,
-     and downstream consumers. Follow one normal path and any material failure,
-     retry, ordering, or rollout path that could change the design.
-   - Cite the key files/symbols or docs supporting the map. Separate verified
-     behavior from inference and unknowns; don't present the ticket or MR claim
-     as evidence by itself.
-   - Draw a small Mermaid or text flow/sequence/state diagram when multiple
-     components, async work, lifecycle transitions, or migrations make the
-     behavior easier to understand. Show before → after when useful. Skip
-     diagrams for routine, local changes.
+1. Reuse the task context you already have. Search for missing facts by exact file or symbol. If delegation is authorized and an exploration agent is available, ask for a short summary with file and line references; read the source needed to verify it.
+2. Map the current behavior from relevant code and docs. Follow one normal path
+   from input to result and any failure, retry, ordering, or rollout path that
+   could change the design. Cite key files or docs and distinguish verified
+   behavior from claims, inferences, and unknowns.
+3. Present the plan to the user before implementation, in this order:
+   - **Overview:** Always start with two or three plain-language sentences:
+     what happens today, what the user wants to change, and why it matters.
+   - **Diagram:** Put a small text or Mermaid diagram immediately after the
+     overview when the task spans components, changes data flow or state, or
+     depends on ordering or retries. A one-line flow is enough for a linear
+     path. Show before and after only if it clarifies the change. Skip the
+     diagram for a routine local change.
+   - **Plan:** State the scope, the proposed steps, and how you will verify the
+     result. Flag any behavior you have not confirmed.
 
-   Present the overview/map and any useful diagram in the plan or task handoff
-   before implementation, so the user can correct a misunderstanding. Keep the
-   investigation scoped to the task; do not create a separate plan/diagram file
-   unless asked.
-3. Before coding, identify any material design decisions and draft a Design
+   Keep the plan and diagram in the handoff unless the user asks for a file.
+4. Before coding, identify any material design decisions and draft a Design
    Decision Record (DDR) with the user. Follow the project's format when it has one; otherwise use:
 
    ```markdown
@@ -48,14 +46,14 @@ After getting the description, plan out the task execution:
    briefly explain why. Include the agreed DDR (or the explicit no-DDR note)
    in the task handoff so `open-mr` can use it.
 
-4. Keep implementation minimal, simple, efficient, focused. Reuse existing
+5. Keep implementation minimal, simple, efficient, focused. Reuse existing
    logic and follow existing patterns where they are sound (don't propagate
    bad ones). No speculative abstractions or single-use helpers; prefer
    compact, readable code.
-5. Verify with the project's documented test/lint commands before presenting.
-6. Provide a compact outcome and behavior overview, the useful diagram/map,
-   why the chosen approach fits, the agreed DDR handoff (or why none was
-   needed), and assumptions or verification limits.
-7. Wait for user to review and start discussion.
+6. Verify with the project's documented test/lint commands before presenting.
+7. In the final handoff, lead with the outcome. Include the diagram if it helps
+   explain the delivered behavior, the agreed DDR (or why none was needed), and
+   what was verified or remains unknown.
+8. Wait for user to review and start discussion.
 
 When further decisions on implementation come up, immediately ask the user.

@@ -5,7 +5,7 @@
 * Follow existing project conventions.
 * Do not defensively inspect neighboring modules or inventory repositories unless explicitly requested.
 * Avoid rereading unchanged content or re-fetching known context.
-* Filter large logs and command output.
+* Filter large logs and command output before they enter context. Start with names, counts, or exact fields; read full output only when a specific question needs it.
 * Run narrow verification first; broaden only when justified.
 * Never claim verification that was not executed.
 * Preserve uncommitted changes.
@@ -26,7 +26,12 @@
 * **Verifiable Correctness:** Write testable code and verify changes thoroughly using established verification commands.
 * **Minimal Comments:** Explain constraints, invariants, or workarounds a reader cannot infer from the code. Keep public API contracts, required notices, and tool directives. Cut comments that narrate the code.
 * **No Duplicated Patterns:** Define a regex, parser or constant once and reuse it; a factory is fine when the shapes share a grammar.
-* **Short Docs:** Keep component docs to the rules and decisions a reader needs. Cut restated behavior, examples of the obvious, and prose that duplicates the code.
+
+## Writing and documentation
+
+* Start plans, reviews, and technical docs with a short, plain-language overview of what changes or what you found, and why it matters. Give the reader the context before the implementation details.
+* Write for humans first. In docs, keep the steps, decisions, constraints, and examples a reader needs. Use headings and short lists to make the next action easy to find. Cut prose that repeats the code.
+* Use a small diagram for flows, interactions, and state changes; use a compact table for comparisons or evidence. Let the visual replace detailed prose instead of repeating it. For UI changes, include a screenshot from the actual UI when it shows something text cannot show as clearly. Caption it and keep essential steps and results in text.
 
 ## Tests
 
