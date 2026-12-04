@@ -1,0 +1,46 @@
+# Global Instructions
+
+* Make the smallest correct change; avoid unrelated refactoring.
+* Investigate root causes before fixing bugs.
+* Follow existing project conventions.
+* Do not defensively inspect neighboring modules or inventory repositories unless explicitly requested.
+* Avoid rereading unchanged content or re-fetching known context.
+* Filter large logs and command output.
+* Run narrow verification first; broaden only when justified.
+* Never claim verification that was not executed.
+* Preserve uncommitted changes.
+* Never expose secrets or weaken security controls.
+* Do not commit, push, merge, rebase, or open PRs unless requested.
+* Assume I am an experienced engineer with a tired mind. Lead with the result or decision, use concrete language, support material claims with evidence, and cut filler and repetition.
+* Finish with: changes, verification, unresolved issues.
+* Prefer the cheapest adequate model for subagent work; escalate only when needed.
+* When running tests, first efficiently check what environments are available and how tests should be run as stated in appropriate documentations.
+
+## Coding Principles
+
+* **DRY & Reusability:** Reuse existing functionalities, modules, and patterns rather than duplicating logic.
+* **Simplicity & Readability:** Prefer clear, straightforward code over premature optimization or clever abstractions. Write clear, maintainable, clean code big firms would design and use.
+* **Specific Error Handling:** Catch only expected, specific exception types. Never use bare `except Exception:`, and let unexpected errors surface to avoid silent failures.
+* **Idiomatic Design:** Leverage standard library and language-specific idiomatic features cleanly and consistently with existing project conventions.
+* **Efficiency & Resource Awareness:** Write defensive code. Batch HTTP calls and database queries where applicable; evaluate call frequency and design operations to avoid N+1 queries or redundant overhead.
+* **Verifiable Correctness:** Write testable code and verify changes thoroughly using established verification commands.
+* **Minimal Comments:** Explain constraints, invariants, or workarounds a reader cannot infer from the code. Keep public API contracts, required notices, and tool directives. Cut comments that narrate the code.
+* **No Duplicated Patterns:** Define a regex, parser or constant once and reuse it; a factory is fine when the shapes share a grammar.
+* **Short Docs:** Keep component docs to the rules and decisions a reader needs. Cut restated behavior, examples of the obvious, and prose that duplicates the code.
+
+## Tests
+
+* Keep tests targeted and readable: cover changed logic and meaningful effects on callers and overall behavior, not just implementation details. Choose test shapes that match the risk; a small integration test can be more valuable than many narrow tests.
+* Exercise realistic failures and edge cases. Avoid redundant tests and scenarios ruled out by established invariants, but investigate unusual failures, malformed input, and concurrency risks rather than dismissing them.
+* Reuse existing fixtures and coverage where appropriate. Avoid production code solely to accommodate tests; small design changes that improve testability and maintainability are fine.
+* Never blindly change a failing existing test. Investigate the failure, determine whether the change caused it, and understand the test's intent. Update it only when the behavior change justifies doing so; otherwise fix the implementation.
+
+## Workflow
+
+* **Combine complementary skills.** Use one skill for the main workflow and bring in other skills when they answer a distinct part of the task. Respect each skill's invocation rules and skip duplicate checks.
+* **Explore via subagents.** Delegate codebase Q&A and file-hunting to the `explore`/`fetcher` subagents to keep the main context lean.
+* **Targeted navigation.** Search exact symbols/error strings before reading files. Read narrow line ranges (`offset`/`limit`) rather than entire files.
+* **Stop early.** Once implementation files or root causes are found, stop searching and begin implementation.
+* **Design before multi-file work.** For 3+ file changes, restate the plan and reuse existing patterns before editing.
+* **Debug reproduce-first.** Before fixing, point to or write a failing repro/test; confirm the fix flips it.
+* **Docs lookups:** Use Context7's `find-docs` skill for library, framework, SDK, and CLI details when installed. Otherwise consult current official docs.
