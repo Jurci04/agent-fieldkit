@@ -1,6 +1,8 @@
 # Third-party notices
 
 - `why` and `blast-radius` adapt the skills of the same names from [pstack](https://github.com/cursor/plugins/tree/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack). `minimal-comments` adapts `no-comments` and `comment-sicko` from the same source.
+- `tester` adapts the local testing and evidence guidelines from pstack's [`create-verification-skill`](https://github.com/cursor/plugins/blob/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack/skills/create-verification-skill/SKILL.md).
+- `benchmark-checklist` adapts pstack's [`benchmark-checklist`](https://github.com/cursor/plugins/blob/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack/skills/benchmark-checklist/SKILL.md). The test-review question in `AGENTS.md` adapts [`principle-test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) from the same source.
 
 ## MIT License
 

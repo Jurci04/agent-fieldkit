@@ -6,36 +6,36 @@
 * Do not defensively inspect neighboring modules or inventory repositories unless explicitly requested.
 * Avoid rereading unchanged content or re-fetching known context.
 * Filter large logs and command output before they enter context. Start with names, counts, or exact fields; read full output only when a specific question needs it.
-* Run narrow verification first; broaden only when justified.
+* Narrow verification first; broaden only when justified.
 * Never claim verification that was not executed.
 * Preserve uncommitted changes.
 * Never expose secrets or weaken security controls.
 * Do not commit, push, merge, rebase, or open PRs unless requested.
-* Assume I am an experienced engineer with a tired mind. Lead with the result or decision, use concrete language, support material claims with evidence, and cut filler and repetition.
+* Assume I am an experienced engineer with a tired mind. Lead with the result or decision, use concrete language, support material claims with evidence, and cut filler and repetition. Make your message to me clean, dont clutter with multiple URLs in one line.
 * Finish with: changes, verification, unresolved issues.
 * Prefer the cheapest adequate model for subagent work; escalate only when needed.
-* When running tests, first efficiently check what environments are available and how tests should be run as stated in appropriate documentations.
 
 ## Coding Principles
 
 * **DRY & Reusability:** Reuse existing functionalities, modules, and patterns rather than duplicating logic.
-* **Simplicity & Readability:** Prefer clear, straightforward code over premature optimization or clever abstractions. Write clear, maintainable, clean code big firms would design and use.
+* **Simplicity & Readability:** Prefer clear, straightforward code over premature optimization or clever abstractions.
 * **Specific Error Handling:** Catch only expected, specific exception types. Never use bare `except Exception:`, and let unexpected errors surface to avoid silent failures.
 * **Idiomatic Design:** Leverage standard library and language-specific idiomatic features cleanly and consistently with existing project conventions.
 * **Efficiency & Resource Awareness:** Write defensive code. Batch HTTP calls and database queries where applicable; evaluate call frequency and design operations to avoid N+1 queries or redundant overhead.
-* **Verifiable Correctness:** Write testable code and verify changes thoroughly using established verification commands.
-* **Minimal Comments:** Explain constraints, invariants, or workarounds a reader cannot infer from the code. Keep public API contracts, required notices, and tool directives. Cut comments that narrate the code.
+* **Verifiable Correctness:** Write testable code. Before testing, check available environments and use the project's documented verification commands.
+* **Minimal Comments:** Explain ONLY constraints, invariants, or workarounds a reader cannot infer from the code. Keep public API contracts, required notices, and tool directives. Cut comments that narrate the code.
 * **No Duplicated Patterns:** Define a regex, parser or constant once and reuse it; a factory is fine when the shapes share a grammar.
 
 ## Writing and documentation
 
 * Start plans, reviews, and technical docs with a short, plain-language overview of what changes or what you found, and why it matters. Give the reader the context before the implementation details.
 * Write for humans first. In docs, keep the steps, decisions, constraints, and examples a reader needs. Use headings and short lists to make the next action easy to find. Cut prose that repeats the code.
-* Use a small diagram for flows, interactions, and state changes; use a compact table for comparisons or evidence. Let the visual replace detailed prose instead of repeating it. For UI changes, include a screenshot from the actual UI when it shows something text cannot show as clearly. Caption it and keep essential steps and results in text.
+* Make skill reports easy to scan: lead with the result. Use a small diagram for flows or state changes, a table for comparisons, or a labeled graph when measurements show a trend. For UI changes, show the actual screen when it explains the result. Keep the takeaway in text; skip visuals that only repeat it.
 
 ## Tests
 
 * Keep tests targeted and readable: cover changed logic and meaningful effects on callers and overall behavior, not just implementation details. Choose test shapes that match the risk; a small integration test can be more valuable than many narrow tests.
+* Would the test fail if the user-visible behavior broke, and still pass if only the implementation changed?
 * Exercise realistic failures and edge cases. Avoid redundant tests and scenarios ruled out by established invariants, but investigate unusual failures, malformed input, and concurrency risks rather than dismissing them.
 * Reuse existing fixtures and coverage where appropriate. Avoid production code solely to accommodate tests; small design changes that improve testability and maintainability are fine.
 * Never blindly change a failing existing test. Investigate the failure, determine whether the change caused it, and understand the test's intent. Update it only when the behavior change justifies doing so; otherwise fix the implementation.
@@ -44,6 +44,7 @@
 
 * **Combine complementary skills.** Use one skill for the main workflow and bring in other skills when they answer a distinct part of the task. Respect each skill's invocation rules and skip duplicate checks.
 * **Explore via subagents.** Delegate codebase Q&A and file-hunting to the `explore`/`fetcher` subagents to keep the main context lean.
+* **Test completed changes.** Before reporting a change complete, the main agent delegates to `tester` with the user goal, what changed, the expected observable result, and known repro or launch steps. Wait for its verdict; fix and retest in-scope failures. Paste the final **Tester report** verbatim and link its evidence. Include **Inspect locally** only when the change itself affects the UI. If `tester` isn't installed, follow the same rules for a manual run. Start services or browsers only when the change requires them.
 * **Targeted navigation.** Search exact symbols/error strings before reading files. Read narrow line ranges (`offset`/`limit`) rather than entire files.
 * **Stop early.** Once implementation files or root causes are found, stop searching and begin implementation.
 * **Design before multi-file work.** For 3+ file changes, restate the plan and reuse existing patterns before editing.

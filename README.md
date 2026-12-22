@@ -8,6 +8,7 @@ Portable skills, agents, and working rules for efficient I use daily. The skills
 | Trace why a decision was made | [`why`](skills/why/SKILL.md) |
 | Review a GitLab merge request (using glab, swap for gh if you use that) | [`mr-review`](skills/mr-review/SKILL.md) |
 | Verify what a change could break | [`blast-radius`](skills/blast-radius/SKILL.md) |
+| Check whether a measured speedup is real | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) |
 | Clean up comments in a diff | [`minimal-comments`](skills/minimal-comments/SKILL.md) |
 | Push a branch and open a merge request (again, swap for gh if you use that) | [`open-mr`](skills/open-mr/SKILL.md) |
 
@@ -34,6 +35,13 @@ Run that from the repo root and repeat for the skills you want. If an identicall
 A symlink follows edits in the checkout. Copy a skill when you want to maintain a local variant. For an OpenCode-only install, `~/.config/opencode/skills/` works too.
 
 The [agents](agents/) use OpenCode V2 configuration. Link the `.md` files you want into your harness. They inherit your model selection and set the models u wish to use.
+
+For example, install [`tester`](agents/tester.md) to exercise completed changes through a real browser, CLI, or other public entry point using disposable local state:
+
+```sh
+mkdir -p ~/.config/opencode/agents
+ln -s "$PWD/agents/tester.md" ~/.config/opencode/agents/tester.md
+```
 
 Merge the shared [working rules](AGENTS.md) into your harness's existing instructions, or link them if you want these rules as your baseline.
 
