@@ -1,7 +1,6 @@
 ---
 name: blast-radius
 description: Find what a proposed change could break beyond the diff and verify the assumptions that make it safe. Use for "blast radius", "what could this break", or a change that looks small but touches a shared contract.
-disable-model-invocation: true
 ---
 
 # Blast radius

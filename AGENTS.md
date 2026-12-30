@@ -2,7 +2,6 @@
 
 * Make the smallest correct change; avoid unrelated refactoring.
 * Investigate root causes before fixing bugs.
-* Follow existing project conventions.
 * Do not defensively inspect neighboring modules or inventory repositories unless explicitly requested.
 * Avoid rereading unchanged content or re-fetching known context.
 * Filter large logs and command output before they enter context. Start with names, counts, or exact fields; read full output only when a specific question needs it.
@@ -20,11 +19,9 @@
 * **DRY & Reusability:** Reuse existing functionalities, modules, and patterns rather than duplicating logic.
 * **Simplicity & Readability:** Prefer clear, straightforward code over premature optimization or clever abstractions.
 * **Specific Error Handling:** Catch only expected, specific exception types. Never use bare `except Exception:`, and let unexpected errors surface to avoid silent failures.
-* **Idiomatic Design:** Leverage standard library and language-specific idiomatic features cleanly and consistently with existing project conventions.
 * **Efficiency & Resource Awareness:** Write defensive code. Batch HTTP calls and database queries where applicable; evaluate call frequency and design operations to avoid N+1 queries or redundant overhead.
-* **Verifiable Correctness:** Write testable code. Before testing, check available environments and use the project's documented verification commands.
+* **Idiomatic Design:** Leverage standard library and language-specific idiomatic features cleanly and consistently with existing project conventions.
 * **Minimal Comments:** Explain ONLY constraints, invariants, or workarounds a reader cannot infer from the code. Keep public API contracts, required notices, and tool directives. Cut comments that narrate the code.
-* **No Duplicated Patterns:** Define a regex, parser or constant once and reuse it; a factory is fine when the shapes share a grammar.
 
 ## Writing and documentation
 
@@ -34,6 +31,9 @@
 
 ## Tests
 
+* Check the available environment and use the project's documented commands. For documentation or configuration alone, verify affected links, examples, syntax, and discovery as applicable. Exercise changed runtime behavior even when configured declaratively.
+* For behavior changes, give `tester` the goal, change, expected result, and repro steps. If unavailable, manually check the public entry point with disposable state. Start services or browsers only as needed. Derive the expected result independently, compare it with the observation, and state limits.
+* Wait for the verdict, fix in-scope failures, and retest. Return the final **Tester report** verbatim as text. Pass along **Test candidate** suggestions only for exercised rules missing from existing coverage. Never implement candidates unless requested. Include **Inspect locally** only for UI changes.
 * Keep tests targeted and readable: cover changed logic and meaningful effects on callers and overall behavior, not just implementation details. Choose test shapes that match the risk; a small integration test can be more valuable than many narrow tests.
 * Would the test fail if the user-visible behavior broke, and still pass if only the implementation changed?
 * Exercise realistic failures and edge cases. Avoid redundant tests and scenarios ruled out by established invariants, but investigate unusual failures, malformed input, and concurrency risks rather than dismissing them.
@@ -43,10 +43,9 @@
 ## Workflow
 
 * **Combine complementary skills.** Use one skill for the main workflow and bring in other skills when they answer a distinct part of the task. Respect each skill's invocation rules and skip duplicate checks.
-* **Explore via subagents.** Delegate codebase Q&A and file-hunting to the `explore`/`fetcher` subagents to keep the main context lean.
-* **Test completed changes.** Before reporting a change complete, the main agent delegates to `tester` with the user goal, what changed, the expected observable result, and known repro or launch steps. Wait for its verdict; fix and retest in-scope failures. Paste the final **Tester report** verbatim and link its evidence. Include **Inspect locally** only when the change itself affects the UI. If `tester` isn't installed, follow the same rules for a manual run. Start services or browsers only when the change requires them.
+* **Delegate selectively.** Do simple lookups directly. For independent investigations, use `fetcher` for focused facts, `explore` for call flows, and `researcher` for upstream evidence. Use the cheapest adequate model. Keep decisions and edits with the main agent.
+* **Exercise independent judgment.** Challenge flawed assumptions and suggest better alternatives when justified. Back your reasoning with evidence, and don't change your position merely because I question it.
 * **Targeted navigation.** Search exact symbols/error strings before reading files. Read narrow line ranges (`offset`/`limit`) rather than entire files.
-* **Stop early.** Once implementation files or root causes are found, stop searching and begin implementation.
-* **Design before multi-file work.** For 3+ file changes, restate the plan and reuse existing patterns before editing.
+* **Plan by risk.** Stop exploring once you have enough evidence. Before complex, ambiguous, or risky changes, explain the approach and verification. Resolve material tradeoffs with the user and handle routine details directly.
 * **Debug reproduce-first.** Before fixing, point to or write a failing repro/test; confirm the fix flips it.
 * **Docs lookups:** Use Context7's `find-docs` skill for library, framework, SDK, and CLI details when installed. Otherwise consult current official docs.

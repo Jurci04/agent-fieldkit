@@ -24,8 +24,9 @@ After getting the description, plan out the task execution:
      result. Flag any behavior you have not confirmed.
 
    Keep the plan and diagram in the handoff unless the user asks for a file.
-4. Before coding, identify any material design decisions and draft a Design
-   Decision Record (DDR) with the user. Follow the project's format when it has one; otherwise use:
+4. For decisions with meaningful alternatives or lasting impact, recommend an
+   approach and resolve open tradeoffs with the user before coding. Record
+   the agreed decision in the handoff using the project's format or this one:
 
    ```markdown
    ### DDR: <decision title>
@@ -39,21 +40,8 @@ After getting the description, plan out the task execution:
    **Rationale**: <why the chosen approach fits>
    ```
 
-   Propose a recommended choice and ask the user to review or adjust it;
-   iterate until they agree before implementing. Record only decisions with
-   meaningful alternatives or lasting design impact—don't manufacture a DDR
-   for routine implementation details. If no DDR is warranted, say so and
-   briefly explain why. Include the agreed DDR (or the explicit no-DDR note)
-   in the task handoff so `open-mr` can use it.
-
-5. Keep implementation minimal, simple, efficient, focused. Reuse existing
-   logic and follow existing patterns where they are sound (don't propagate
-   bad ones). No speculative abstractions or single-use helpers; prefer
-   compact, readable code.
-6. Verify with the project's documented test/lint commands before presenting.
-7. In the final handoff, lead with the outcome. Include the diagram if it helps
-   explain the delivered behavior, the agreed DDR (or why none was needed), and
-   what was verified or remains unknown.
-8. Wait for user to review and start discussion.
-
-When further decisions on implementation come up, immediately ask the user.
+5. Handle routine details directly using existing patterns. Reopen decisions
+   only when new evidence materially changes the tradeoff.
+6. Run the project's relevant checks. Lead the handoff with the outcome,
+   verification, and remaining gaps. Include any agreed decisions for
+   `open-mr` and a diagram when it clarifies the delivered behavior.

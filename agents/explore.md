@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Fast, token-efficient repository exploration for locating relevant implementation areas.
+description: Locate the relevant implementation and call flow for a focused codebase question.
 mode: subagent
 permissions:
   - action: edit

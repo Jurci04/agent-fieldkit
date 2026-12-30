@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Deep investigation agent for web research, upstream analysis, CVE details, changelog review, and cross-referencing multiple sources.
+description: Investigate upstream changes, dependency behavior, advisories, or patch provenance.
 mode: subagent
 permissions:
   - action: edit
@@ -38,11 +38,11 @@ Write queries like a human searching, not like a prompt:
 
 ## Approach
 
-- Start with the specific question — don't explore broadly.
+- Start with the specific question. Do not modify files.
 - Cross-reference multiple sources only when facts conflict.
 - Distinguish confirmed facts from inferences — label assumptions.
 - Include URLs for all external sources consulted.
-- For CVEs: always report CVE ID, CVSS score, affected versions, and whether a fix exists upstream.
+- For CVEs, report the ID, published severity and score, affected versions, and fixed versions when available.
 
 ## Output
 

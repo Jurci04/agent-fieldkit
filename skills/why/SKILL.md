@@ -1,7 +1,6 @@
 ---
 name: why
 description: "Trace the historical rationale for a decision, workaround, or threshold. Use for 'why does X work this way', 'why we picked Y', or a postmortem. Cite the record and distinguish it from inference."
-disable-model-invocation: true
 ---
 
 # Why
