@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill Me"
+  short_description: "Clarify a task with focused questions"
+  default_prompt: "Grill me about this task until you understand what I want to build."

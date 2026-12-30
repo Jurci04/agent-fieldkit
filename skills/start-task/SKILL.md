@@ -7,7 +7,8 @@ description: Scope a non-trivial coding task, map the relevant behavior, and agr
 
 After getting the description, plan out the task execution:
 
-1. Reuse the task context you already have. Search for missing facts by exact file or symbol. If delegation is authorized and an exploration agent is available, ask for a short summary with file and line references; read the source needed to verify it.
+1. If the user's intent is ambiguous, use `grill-me` to resolve it before planning.
+Reuse the task context you already have. Search for missing facts by exact file or symbol.
 2. Map the current behavior from relevant code and docs. Follow one normal path
    from input to result and any failure, retry, ordering, or rollout path that
    could change the design. Cite key files or docs and distinguish verified

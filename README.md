@@ -9,6 +9,7 @@ Skills, agents, and working rules I use in day to day work. The principle is:
 | Use | Skill |
 | --- | --- |
 | Scope a task and record design decisions | [`start-task`](skills/start-task/SKILL.md) |
+| Clarify a task with focused questions | [`grill-me`](skills/grill-me/SKILL.md) |
 | Trace why a decision was made | [`why`](skills/why/SKILL.md) |
 | Review local changes, a branch, or a GitLab merge request | [`mr-review`](skills/mr-review/SKILL.md) |
 | Verify what a change could break | [`blast-radius`](skills/blast-radius/SKILL.md) |
@@ -20,7 +21,7 @@ Skills, agents, and working rules I use in day to day work. The principle is:
 
 I want to understand the change before I judge the code. A short overview and a small diagram give me something I can check quickly. From there, I want the smallest change that solves the problem and a focused check that proves it works.
 
-I pick one skill for the task and add another when it answers a different question. For example, on a worker MR, `mr-review` explains what changes for callers, `blast-radius` checks whether a retried job can write twice, and `why` traces the original decision if an old workaround turns out to matter.
+I pick one skill for the task and add another when it answers a different question. Use `grill-me` when the request needs focused questions to clarify intent before implementation. Then use `start-task` to map the behavior and present the plan. For example, on a worker MR, `mr-review` explains what changes for callers, `blast-radius` checks whether a retried job can write twice, and `why` traces the original decision if an old workaround turns out to matter.
 
 ## Install what you want
 
